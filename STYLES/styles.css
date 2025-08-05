@@ -1,0 +1,470 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  color: black;
+  font-family: 'Inter';
+}
+
+header {
+  z-index: 2;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 80px;
+  padding: 10px;
+  text-align: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f0f0f0;
+}
+
+header ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+}
+
+header ul li a {
+  height: 100%;
+}
+
+aside {
+  display: flex;
+}
+
+a {
+  text-decoration: none;
+  height: 30px;
+}
+
+header img {
+  height: 30px;
+  object-fit: cover;
+  align-self: center;
+}
+
+main {
+  margin-top: 80px;
+  padding: 20px;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+main > h1,
+.Delineado {
+  text-decoration: underline;
+  text-underline-offset: 10px;
+  text-decoration-color: #00bfff;
+}
+
+#introduccion {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 50px;
+  margin-top: 30px;
+}
+
+section > p > img {
+  float: left;
+  width: 450px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid black;
+  border-style: inset;
+  margin: 5px 10px;
+}
+
+p {
+  text-align: justify;
+}
+
+.SeccionHistoria {
+  text-decoration: underline;
+  text-decoration-color: #00bfff;
+  width: 100%;
+  text-align: center;
+  display: inline-block;
+}
+#imagen_izquierda {
+  float: left;
+  width: 450px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid black;
+  border-style: inset;
+}
+
+#introduccion img:hover,
+#imagen_derecha:hover {
+  width: 450px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 5px solid black;
+  border-style: inset;
+}
+
+#imagen_derecha {
+  float: right;
+  width: 450px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid black;
+  border-style: inset;
+}
+
+footer {
+  z-index: 2;
+  background-color: black;
+  text-align: center;
+  padding: 10px;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  color: white;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+footer img {
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  filter: invert(1);
+}
+
+footer img:hover {
+  width: 35px;
+  height: 35px;
+  object-fit: cover;
+  filter: invert(1);
+  transition: all 0.3s ease-in-out;
+}
+
+footer p,
+footer a {
+  color: white;
+}
+
+.Opcion_Menu {
+  text-decoration: none;
+  color: black;
+  text-align: center;
+  padding: 5px;
+  border-radius: 5px;
+  height: 100%;
+}
+
+.Opcion_Menu:hover {
+  cursor: pointer;
+  background-color: #cacaca;
+  transition: all 0.3s ease-in-out;
+  transform: scale(1.02);
+}
+
+/***--------------------HOJA DE VIDA ----------------***/
+#main_hoja_vida {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  font-family: 'Poppins', sans-serif;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+#introduccion_hoja_vida {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 1;
+  gap: 10px;
+  width: 25%;
+  position: fixed;
+  top: 0;
+  padding-right: 20px;
+  height: 100%;
+  border-right: 2px solid rgb(203, 203, 203);
+}
+
+#introduccion_hoja_vida::-webkit-scrollbar {
+  width: 6px;
+}
+
+#introduccion_hoja_vida::-webkit-scrollbar-track {
+  background-color: #f0f0f0;
+}
+
+#introduccion_hoja_vida::-webkit-scrollbar-thumb {
+  background-color: #00bfff;
+  border-radius: 5px;
+}
+
+#introduccion_hoja_vida h2 {
+  text-align: center;
+  color: #00bfff;
+  font-size: 1.6em;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #00bfff;
+}
+
+#redes_trabajo a img {
+  width: 30px;
+  height: 30px;
+  object-fit: cover;
+  border-radius: 25%;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+#redes_trabajo a:hover img {
+  width: 35px;
+  height: 35px;
+  filter: brightness(1.3);
+  transform: scale(1.15);
+}
+
+#introduccion_hoja_vida img {
+  height: 130px;
+  width: 130px;
+  object-fit: cover;
+  align-self: center;
+  border-radius: 50%;
+  transition: transform 0.4s ease-in-out;
+}
+
+#introduccion_hoja_vida img:hover {
+  transform: scale(1.05);
+}
+
+#parrafo_Hoja_Vida {
+  color: #666;
+  font-size: 0.95em;
+  line-height: 1.6;
+  text-align: justify;
+  padding: 10px;
+}
+
+#redes_trabajo {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.Caja,
+.Informacion_Interes div {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: #ffffff;
+  border: 1px solid #d4d4d4;
+  border-radius: 12px;
+  margin: 40px 10px;
+  padding: 20px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.Caja:hover,
+.Informacion_Interes div:hover {
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+  transform: translateY(-4px);
+  background-color: #f5fcff;
+}
+
+.Caja h3 {
+  text-decoration: underline;
+  text-decoration-color: #00bfff;
+  font-size: 1.3em;
+  color: #222;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.Caja ul {
+  margin-left: 20px;
+  list-style-type: disc;
+  list-style-position: inside;
+  padding-left: 10px;
+}
+
+.Caja ul li {
+  font-weight: 500;
+  font-size: 0.95em;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+#contenido_hoja_vida {
+  z-index: 1;
+  position: absolute;
+  right: 0;
+  margin: 20px 10px;
+  width: 70%;
+  padding-bottom: 60px;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+.Contenedor_Caja {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+/* Animación de entrada */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Estilos para tablas */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 0.95em;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+table thead {
+  background-color: #003366;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+table th,
+table td {
+  padding: 12px 15px;
+  text-align: left;
+}
+
+table tbody tr:nth-child(even) {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+table tbody tr:nth-child(odd) {
+  background-color: #ccffcc;
+  color: #000000;
+}
+
+/*------- Estilos para la sección de datos biográficos ----*/
+.Content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  box-shadow: 0px 0px 5px 0px rgba(0, 0, 0, 0.75);
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th {
+  background-color: #003366; /* azul oscuro */
+  color: white;
+  font-weight: bold;
+  padding: 10px;
+  text-align: left;
+}
+
+tr:nth-child(even) td {
+  background-color: white;
+  color: black;
+}
+
+tr:nth-child(odd) td {
+  background-color: #ccffcc; /* verde claro */
+  color: black;
+}
+
+td {
+  padding: 10px;
+}
+
+#subtitulo {
+  margin: 30px;
+}
+/* PAGINA DE INTERES*/
+#main_interes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  animation: fadeIn 0.8s ease-in-out;
+}
+#titulo_main {
+  text-align: center;
+  margin-top: 0px;
+  font-size: 2em; /* azul oscuro */
+}
+#subtitulo_main {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 1.5em;
+  font-weight: normal;
+}
+#imagenes_interes {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-top: 20px;
+}
+#imagenes_interes img {
+  width: 300px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid black;
+  border-style: inset;
+}
+.Video {
+  margin-top: 30px;
+}
+
+.Informacion_Interes {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-top: 20px;
+  gap: 20px;
+  width: 100%;
+  padding: 20px;
+}
+
+.Informacion_Interes div {
+  height: 100%;
+}
+
+.Parrafo_Introduccion_Seccion_Historia {
+  text-align: justify;
+  font-size: 1em;
+  line-height: 1.6;
+  margin-top: 10px;
+  padding: 0 25%;
+}

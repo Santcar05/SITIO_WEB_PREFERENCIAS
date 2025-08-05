@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="bn-cv-page-container">
+      <style>
+        :host {
+          --background: #1a1a1a;
+          --foreground: #e0e0e0;
+          --border: #333333;
+          --input: #2a2a2a;
+          --primary: #00aaff;
+          --primary-foreground: #ffffff;
+          --secondary: #3a3a3a;
+          --secondary-foreground: #00aaff;
+          --muted: #222222;
+          --muted-foreground: #a0a0a0;
+          --success: #00c417;
+          --success-foreground: #ffffff;
+          --accent: #00aaff;
+          --accent-foreground: #ffffff;
+          --destructive: #ff0000;
+          --destructive-foreground: #ffffff;
+          --warning: #ff7308;
+          --warning-foreground: #ffffff;
+          --card: #2a2a2a;
+          --card-foreground: #e0e0e0;
+          --sidebar: #121212;
+          --sidebar-foreground: #e0e0e0;
+          --sidebar-primary: #2a2a2a;
+          --sidebar-primary-foreground: #00aaff;
+        }
+        .bn-cv-page-container {
+          min-height: 100%;
+          width: 100%;
+          display: flex;
+          background-color: var(--background);
+          color: var(--foreground);
+        }
+        .bn-sidebar {
+          width: 300px;
+          max-width: 300px;
+          background-color: var(--sidebar);
+          border-right: 1px solid var(--border);
+          padding: 32px 24px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          box-sizing: border-box;
+          position: sticky;
+          top: 0;
+          align-self: flex-start;
+          height: 100vh;
+          overflow-y: auto;
+        }
+        .bn-sidebar-profile {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+          margin-bottom: 40px;
+        }
+        .bn-avatar {
+          width: 100px;
+          height: 100px;
+          border-radius: 50%;
+          object-fit: cover;
+          margin-bottom: 16px;
+          border: 4px solid var(--primary);
+        }
+        .bn-profile-name {
+          font-size: 24px;
+          font-weight: 700;
+          margin-bottom: 4px;
+          color: var(--primary);
+        }
+        .bn-profile-title {
+          font-size: 16px;
+          font-weight: 500;
+          color: var(--foreground);
+          margin-bottom: 16px;
+        }
+        .bn-profile-summary {
+          font-size: 14px;
+          line-height: 1.6;
+          color: var(--muted-foreground);
+          margin-bottom: 24px;
+        }
+        .bn-contact-info {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          margin-bottom: 24px;
+        }
+        .bn-contact-item {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          font-size: 14px;
+          color: var(--foreground);
+        }
+        .bn-social-links {
+          display: flex;
+          gap: 16px;
+          margin-bottom: 32px;
+        }
+        .bn-social-link {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
+          background-color: var(--secondary);
+        }
+        .bn-download-button {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          padding: 12px 24px;
+          background-color: var(--primary);
+          color: var(--primary-foreground);
+          border: none;
+          border-radius: 8px;
+          font-size: 14px;
+          font-weight: 500;
+          cursor: pointer;
+        }
+        .bn-sidebar-nav {
+          display: flex;
+          flex-direction: column;
+          width: 100%;
+          gap: 8px;
+        }
+        .bn-sidebar-nav-link {
+          text-decoration: none;
+          color: var(--sidebar-foreground);
+          font-size: 14px;
+          font-weight: 500;
+          padding: 12px 16px;
+          border-radius: 8px;
+          transition: background-color 0.2s ease;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+        .bn-sidebar-nav-link:hover {
+          background-color: var(--sidebar-primary);
+          color: var(--sidebar-primary-foreground);
+        }
+        .bn-main-content {
+          flex: 1;
+          padding: 40px;
+          box-sizing: border-box;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+        .bn-section {
+          max-width: 800px;
+          width: 100%;
+          margin-bottom: 48px;
+        }
+        .bn-section-title {
+          font-size: 28px;
+          font-weight: 600;
+          margin-bottom: 24px;
+          text-decoration: underline;
+          text-decoration-color: var(--primary);
+          text-decoration-thickness: 2px;
+          text-underline-offset: 4px;
+        }
+        .bn-subsection {
+          border: 1px solid var(--border);
+          border-radius: 1em;
+          background-image: linear-gradient(135deg, var(--card), var(--muted));
+          padding: 24px;
+          margin-bottom: 24px;
+          box-sizing: border-box;
+        }
+        .bn-subsection-title {
+          font-size: 20px;
+          font-weight: 600;
+          margin-bottom: 8px;
+          text-decoration: underline;
+          text-decoration-color: var(--primary);
+          text-decoration-thickness: 2px;
+          text-underline-offset: 3px;
+        }
+        .bn-subsection-meta {
+          font-size: 14px;
+          color: var(--muted-foreground);
+          margin-bottom: 16px;
+        }
+        .bn-bullet-list {
+          list-style-type: disc;
+          padding-left: 20px;
+          margin: 0;
+        }
+        .bn-bullet-list li {
+          font-size: 14px;
+          line-height: 1.6;
+          margin-bottom: 8px;
+          color: var(--foreground);
+        }
+        .bn-bullet-list li::marker {
+          color: var(--primary);
+        }
+        .bn-numbered-list {
+          list-style: none;
+          padding: 0;
+          margin: 0;
+          counter-reset: bn-list-counter;
+        }
+        .bn-numbered-list li {
+          font-size: 14px;
+          line-height: 1.6;
+          margin-bottom: 8px;
+          position: relative;
+          padding-left: 24px;
+          color: var(--foreground);
+          counter-increment: bn-list-counter;
+        }
+        .bn-numbered-list li::before {
+          content: counter(bn-list-counter) '.';
+          color: var(--primary);
+          position: absolute;
+          left: 0;
+          font-weight: bold;
+          font-size: 14px;
+        }
+        .bn-publication-table {
+          width: 100%;
+          border-collapse: collapse;
+          margin-top: 16px;
+          font-size: 14px;
+        }
+        .bn-publication-table th,
+        .bn-publication-table td {
+          padding: 12px 16px;
+          text-align: left;
+          border-bottom: 1px solid var(--border);
+        }
+        .bn-publication-table th {
+          background-color: var(--primary);
+          color: var(--primary-foreground);
+          font-weight: bold;
+        }
+        .bn-publication-table tr:nth-child(even) {
+          background-color: var(--muted);
+          color: var(--foreground);
+        }
+        .bn-publication-table tr:nth-child(odd) {
+          background-color: var(--card);
+          color: var(--foreground);
+        }
+        .bn-publication-table tr:last-child td {
+          border-bottom: none;
+        }
+        .bn-awards-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: 24px;
+        }
+        .bn-awards-grid .bn-subsection {
+          margin-bottom: 0;
+        }
+      </style>
+      <aside class="bn-sidebar">
+        <div class="bn-sidebar-profile">
+          <img src="https://app.banani.co/avatar1.jpeg" alt="Profile Picture" class="bn-avatar" />
+          <h1 class="bn-profile-name">Dr. [Tu Nombre Completo]</h1>
+          <p class="bn-profile-title">Investigador Principal &amp; Científico de Datos</p>
+          <p class="bn-profile-summary">
+            Profesional altamente experimentado con una sólida trayectoria en investigación y
+            desarrollo de soluciones innovadoras en inteligencia artificial y análisis de datos.
+            Comprometido con la excelencia académica y la aplicación práctica de conocimientos para
+            resolver desafíos complejos.
+          </p>
+          <div class="bn-contact-info">
+            <div class="bn-contact-item">
+              <iconify-icon
+                icon="lucide:mail"
+                style="font-size: 16px; color: var(--primary)"
+              ></iconify-icon>
+              <span>email@example.com</span>
+            </div>
+            <div class="bn-contact-item">
+              <iconify-icon
+                icon="lucide:phone"
+                style="font-size: 16px; color: var(--primary)"
+              ></iconify-icon>
+              <span>+123 456 7890</span>
+            </div>
+          </div>
+          <div class="bn-social-links">
+            <a href="#" class="bn-social-link" data-media-type="banani-button">
+              <iconify-icon
+                icon="lucide:linkedin"
+                style="font-size: 20px; color: var(--primary)"
+              ></iconify-icon>
+            </a>
+            <a href="#" class="bn-social-link" data-media-type="banani-button">
+              <iconify-icon
+                icon="lucide:github"
+                style="font-size: 20px; color: var(--primary)"
+              ></iconify-icon>
+            </a>
+          </div>
+          <button class="bn-download-button" data-media-type="banani-button">
+            <iconify-icon
+              icon="lucide:download"
+              style="font-size: 16px; color: var(--primary-foreground)"
+            ></iconify-icon>
+            Descargar CV
+          </button>
+        </div>
+        <nav class="bn-sidebar-nav">
+          <a href="#experiencia" class="bn-sidebar-nav-link" data-media-type="banani-button">
+            <iconify-icon
+              icon="lucide:briefcase"
+              style="font-size: 18px; color: var(--sidebar-foreground)"
+            ></iconify-icon>
+            Experiencia Laboral
+          </a>
+          <a href="#formacion" class="bn-sidebar-nav-link" data-media-type="banani-button">
+            <iconify-icon
+              icon="lucide:graduation-cap"
+              style="font-size: 18px; color: var(--sidebar-foreground)"
+            ></iconify-icon>
+            Formación Académica
+          </a>
+          <a href="#premios" class="bn-sidebar-nav-link" data-media-type="banani-button">
+            <iconify-icon
+              icon="lucide:award"
+              style="font-size: 18px; color: var(--sidebar-foreground)"
+            ></iconify-icon>
+            Premios y Reconocimientos
+          </a>
+          <a href="#produccion" class="bn-sidebar-nav-link" data-media-type="banani-button">
+            <iconify-icon
+              icon="lucide:book-open"
+              style="font-size: 18px; color: var(--sidebar-foreground)"
+            ></iconify-icon>
+            Producción Intelectual
+          </a>
+        </nav>
+      </aside>
+      <main class="bn-main-content">
+        <section id="experiencia" class="bn-section">
+          <h2 class="bn-section-title">Experiencia Laboral</h2>
+          <div class="bn-subsection">
+            <h3 class="bn-subsection-title">Investigador Principal - Universidad XYZ</h3>
+            <p class="bn-subsection-meta">Enero 2018 - Presente</p>
+            <ul class="bn-bullet-list">
+              <li>
+                Liderazgo de proyectos de investigación en el campo de la inteligencia artificial.
+              </li>
+              <li>Publicación de más de 20 artículos en revistas indexadas.</li>
+              <li>Supervisión de equipos de investigación y estudiantes de doctorado.</li>
+            </ul>
+          </div>
+          <div class="bn-subsection">
+            <h3 class="bn-subsection-title">Científico de Datos Senior - Tech Solutions Inc.</h3>
+            <p class="bn-subsection-meta">Marzo 2015 - Diciembre 2017</p>
+            <ol class="bn-numbered-list">
+              <li>Desarrollo de modelos predictivos para optimización de procesos.</li>
+              <li>Implementación de soluciones de machine learning en entornos de producción.</li>
+              <li>
+                Análisis de grandes volúmenes de datos para la toma de decisiones estratégicas.
+              </li>
+            </ol>
+          </div>
+        </section>
+        <section id="formacion" class="bn-section">
+          <h2 class="bn-section-title">Formación Académica</h2>
+          <div class="bn-subsection">
+            <h3 class="bn-subsection-title">
+              Doctorado en Ciencias de la Computación - Universidad ABC
+            </h3>
+            <p class="bn-subsection-meta">Septiembre 2011 - Febrero 2015</p>
+            <ul class="bn-bullet-list">
+              <li>Especialización en redes neuronales y aprendizaje profundo.</li>
+              <li>
+                Tesis doctoral: "Optimización de algoritmos de IA para reconocimiento de patrones".
+              </li>
+            </ul>
+          </div>
+          <div class="bn-subsection">
+            <h3 class="bn-subsection-title">Máster en Inteligencia Artificial - Instituto DEF</h3>
+            <p class="bn-subsection-meta">Septiembre 2009 - Julio 2011</p>
+            <ol class="bn-numbered-list">
+              <li>Estudios avanzados en lógica difusa y sistemas expertos.</li>
+              <li>Proyecto de fin de máster: "Aplicación de IA en sistemas de recomendación".</li>
+            </ol>
+          </div>
+        </section>
+        <section id="premios" class="bn-section">
+          <h2 class="bn-section-title">Premios y Reconocimientos</h2>
+          <div class="bn-awards-grid">
+            <div class="bn-subsection">
+              <h3 class="bn-subsection-title">Premio Nacional de Investigación</h3>
+              <p class="bn-subsection-meta">Año 2022</p>
+              <ul class="bn-bullet-list">
+                <li>
+                  Reconocimiento por la trayectoria y contribuciones significativas a la ciencia.
+                </li>
+              </ul>
+            </div>
+            <div class="bn-subsection">
+              <h3 class="bn-subsection-title">Beca de Excelencia Académica</h3>
+              <p class="bn-subsection-meta">Año 2010</p>
+              <ol class="bn-numbered-list">
+                <li>Otorgada por el rendimiento sobresaliente durante los estudios de máster.</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+        <section id="produccion" class="bn-section">
+          <h2 class="bn-section-title">Producción Intelectual</h2>
+          <div class="bn-subsection">
+            <h3 class="bn-subsection-title">Publicaciones Seleccionadas</h3>
+            <table class="bn-publication-table">
+              <thead>
+                <tr>
+                  <th>Título</th>
+                  <th>Revista/Conferencia</th>
+                  <th>Año</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Deep Learning for Medical Image Analysis</td>
+                  <td>Journal of AI Research</td>
+                  <td>2021</td>
+                </tr>
+                <tr>
+                  <td>Reinforcement Learning in Robotics</td>
+                  <td>IEEE Transactions on Robotics</td>
+                  <td>2020</td>
+                </tr>
+                <tr>
+                  <td>Natural Language Processing with Transformers</td>
+                  <td>ACL Conference Proceedings</td>
+                  <td>2019</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="bn-subsection">
+            <h3 class="bn-subsection-title">Patentes</h3>
+            <ul class="bn-bullet-list">
+              <li>Sistema de Detección de Anomalías Basado en IA (Patente US1234567)</li>
+              <li>Método para la Optimización de Rutas Logísticas (Patente EU7654321)</li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
